@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{
+      --brand:#1f3864; --brand2:#2e5597; --bg:#f4f6fb; --card:#ffffff;
+      --text:#1a2233; --muted:#667; --line:#e3e8f0;
+      --green:#1e7e34; --greenbg:#d9ead3; --yellow:#8a6d00; --yellowbg:#fff2cc;
+      --red:#b02a37; --redbg:#f4cccc; --grey:#777; --greybg:#eee;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .hidden{display:none !important}
+    button{cursor:pointer;font-family:inherit}
+    input,select,textarea{font-family:inherit;font-size:15px;width:100%;padding:10px 12px;
+      border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2)}
+    label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+    .btn{background:var(--brand);color:#fff;border:none;padding:11px 18px;border-radius:8px;font-size:15px;font-weight:600}
+    .btn:hover{background:var(--brand2)}
+    .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+    .btn.sm{padding:6px 12px;font-size:13px}
+    .err{color:var(--red);font-size:14px;margin-top:10px;min-height:18px}
+    .ok{color:var(--green);font-size:14px;margin-top:10px}
+
+    /* ---- Loading / Auth ---- */
+    #screen-loading{display:flex;height:100vh;align-items:center;justify-content:center;color:var(--muted)}
+    #screen-auth{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+    .auth-card{background:var(--card);border-radius:16px;box-shadow:0 10px 40px rgba(31,56,100,.15);
+      width:100%;max-width:380px;padding:28px}
+    .logo{font-size:22px;font-weight:700;color:var(--brand);text-align:center;margin-bottom:6px}
+    .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+    .auth-card h2{font-size:17px;margin:0 0 6px}
+    .auth-card .btn{width:100%;margin-top:16px}
+
+    /* ---- App ---- */
+    header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;align-items:center;
+      gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+    header .brand{font-weight:700;font-size:17px;margin-right:auto}
+    header nav{display:flex;gap:6px;flex-wrap:wrap}
+    header nav button{background:rgba(255,255,255,.12);color:#fff;border:none;padding:8px 14px;border-radius:7px;font-size:14px}
+    header nav button.active{background:#fff;color:var(--brand);font-weight:600}
+    header .who{display:flex;align-items:center;gap:8px;font-size:13px}
+    header .who button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:5px 10px;border-radius:6px;font-size:12px}
+    main{max-width:1000px;margin:0 auto;padding:16px}
+
+    .toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .toolbar input{max-width:360px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+    .pcard{background:var(--card);border-radius:12px;padding:14px;border-left:5px solid var(--grey);
+      box-shadow:0 2px 8px rgba(0,0,0,.05)}
+    .pcard.g{border-left-color:var(--green)} .pcard.y{border-left-color:#e0a800} .pcard.r{border-left-color:var(--red)} .pcard.w{border-left-color:var(--grey)}
+    .pcard .pid{font-size:12px;color:var(--muted);font-weight:600}
+    .pcard .pname{font-size:16px;font-weight:700;margin:2px 0 6px}
+    .pcard .meta{font-size:13px;color:var(--muted);margin:2px 0}
+    .badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;font-weight:600;margin-top:8px}
+    .badge.g{background:var(--greenbg);color:var(--green)} .badge.y{background:var(--yellowbg);color:var(--yellow)}
+    .badge.r{background:var(--redbg);color:var(--red)} .badge.w{background:var(--greybg);color:var(--grey)}
+    .pcard a{color:var(--brand2);font-size:13px;text-decoration:none;display:inline-block;margin-top:8px}
+    .empty{text-align:center;color:var(--muted);padding:40px 10px}
+
+    .panel{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.05);max-width:720px}
+    .panel h2{margin:0 0 4px;font-size:18px}
+    .panel .hint{color:var(--muted);font-size:13px;margin-bottom:12px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+    .form-grid .full{grid-column:1 / -1}
+    @media(max-width:620px){.form-grid{grid-template-columns:1fr}}
+    .warnbox{background:var(--yellowbg);color:var(--yellow);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0}
+
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}
+    th{color:var(--muted);font-weight:600}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a2233;color:#fff;
+      padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);z-index:50;max-width:92%}
+  </style>
+</head>
+<body>
+
+  <div id="screen-loading">Loading…</div>
+
+  <!-- ============ LOGIN / FIRST-RUN / RESET ============ -->
+  <div id="screen-auth" class="hidden">
+    <div class="auth-card">
+      <div class="logo">🔐 Project Command Center</div>
+      <div class="sub">All your projects — one secure place</div>
+
+      <div id="auth-login">
+        <h2>Login</h2>
+        <label>Username</label>
+        <input id="login-user" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+        <label>Password</label>
+        <input id="login-pass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="btn" onclick="doLogin()">Login</button>
+        <div class="err" id="login-err"></div>
+        <div style="text-align:center;margin-top:12px"><a href="#" onclick="showResetForm();return false;" style="color:var(--brand2);font-size:13px">Forgot password?</a></div>
+      </div>
+
+      <div id="auth-first" class="hidden">
+        <h2>First time — create admin account</h2>
+        <div class="sub" style="margin-bottom:10px">This will be your main login. You can add more people later.</div>
+        <label>Your name</label>
+        <input id="first-name">
+        <label>Username (e.g. rohitprajapati)</label>
+        <input id="first-user" autocomplete="username">
+        <label>Email (for password recovery)</label>
+        <input id="first-email" type="email" autocomplete="email">
+        <label>Password (at least 6 characters)</label>
+        <input id="first-pass" type="password" autocomplete="new-password">
+        <button class="btn" onclick="doFirst()">Create &amp; Login</button>
+        <div class="err" id="first-err"></div>
+      </div>
+
+      <div id="auth-reset" class="hidden">
+        <h2>Reset password</h2>
+        <div id="reset-step1">
+          <div class="sub" style="margin-bottom:10px">Enter your username — we'll email you a code.</div>
+          <label>Username</label>
+          <input id="reset-user">
+          <button class="btn" onclick="doForgot()">Send code to email</button>
+        </div>
+        <div id="reset-step2" class="hidden">
+          <div class="sub" id="reset-hint" style="margin-bottom:10px"></div>
+          <label>6-digit code from your email</label>
+          <input id="reset-otp">
+          <label>New password</label>
+          <input id="reset-pass" type="password">
+          <button class="btn" onclick="doReset()">Reset &amp; Login</button>
+        </div>
+        <div class="err" id="reset-err"></div>
+        <div style="text-align:center;margin-top:12px"><a href="#" onclick="showLoginForm();return false;" style="color:var(--brand2);font-size:13px">&larr; Back to login</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="screen-app" class="hidden">
+    <header>
+      <div class="brand">🔐 Project Command Center</div>
+      <nav>
+        <button id="nav-dash" class="active" onclick="showTab('dash')">📊 Dashboard</button>
+        <button id="nav-new" onclick="showTab('new')">➕ New Project</button>
+        <button id="nav-users" class="hidden" onclick="showTab('users')">👥 Users</button>
+        <button id="nav-pass" onclick="showTab('pass')">🔑 My Account</button>
+      </nav>
+      <div class="who"><span id="who-name"></span><button onclick="doLogout()">Logout</button></div>
+    </header>
+
+    <main>
+      <!-- Dashboard -->
+      <section id="tab-dash">
+        <div class="toolbar">
+          <input id="search" placeholder="🔍 Search project / client / ID…" oninput="renderProjects()">
+          <button class="btn" onclick="showTab('new')">➕ New Project</button>
+        </div>
+        <div id="projects" class="grid"></div>
+      </section>
+
+      <!-- New Project -->
+      <section id="tab-new" class="hidden">
+        <div class="panel">
+          <h2>➕ New Project</h2>
+          <div class="hint">Only <b>Project Name</b> is required. Fill in whatever you know — you can edit the rest in the Sheet later.</div>
+          <div class="warnbox">🔒 Do NOT put the real password in "Password Ref" — only a Bitwarden reference, e.g. <b>Bitwarden: PRJ-… - Name</b></div>
+          <div id="new-form" class="form-grid"></div>
+          <button class="btn" style="margin-top:16px" onclick="doCreate()">✅ Create Project</button>
+          <div class="err" id="new-err"></div>
+        </div>
+      </section>
+
+      <!-- Users (admin) -->
+      <section id="tab-users" class="hidden">
+        <div class="panel">
+          <h2>👥 Users</h2>
+          <div class="hint">Create a username + password here for anyone you want to give access to.</div>
+          <div class="form-grid">
+            <div><label>Name</label><input id="nu-name"></div>
+            <div><label>Username</label><input id="nu-user"></div>
+            <div><label>Email (for recovery)</label><input id="nu-email" type="email"></div>
+            <div><label>Password</label><input id="nu-pass" type="password"></div>
+            <div><label>Role</label><select id="nu-role"><option>User</option><option>Admin</option></select></div>
+          </div>
+          <button class="btn" style="margin-top:14px" onclick="doAddUser()">➕ Add User</button>
+          <div class="err" id="users-err"></div>
+          <table id="users-table"></table>
+        </div>
+      </section>
+
+      <!-- My Account -->
+      <section id="tab-pass" class="hidden">
+        <div class="panel" style="max-width:460px">
+          <h2>🔑 My Account</h2>
+          <label>Your email (for password recovery)</label>
+          <input id="my-email" type="email">
+          <button class="btn" style="margin-top:12px" onclick="doSaveEmail()">Save Email</button>
+          <div class="err" id="email-msg"></div>
+          <hr style="margin:22px 0;border:none;border-top:1px solid var(--line)">
+          <h2 style="font-size:16px">Change password</h2>
+          <label>Current password</label><input id="cp-old" type="password">
+          <label>New password</label><input id="cp-new" type="password">
+          <button class="btn" style="margin-top:14px" onclick="doChangePass()">Update Password</button>
+          <div class="err" id="pass-msg"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+<script>
+// ---------- state ----------
+var ME = null, TOKEN = null, PROJECTS = [], CONFIG = null;
+var FIELDS = [
+  {k:'projectName',   l:'Project Name *',           t:'text'},
+  {k:'category',      l:'Category',                 t:'sel', o:'categories'},
+  {k:'ownership',     l:'Ownership',                t:'sel', o:'ownerships'},
+  {k:'status',        l:'Status',                   t:'sel', o:'statuses'},
+  {k:'clientName',    l:'Client / Company',         t:'text'},
+  {k:'contactPerson', l:'Contact Person',           t:'text'},
+  {k:'email',         l:'Email',                    t:'text'},
+  {k:'mobile',        l:'Mobile',                   t:'text'},
+  {k:'websiteUrl',    l:'Website URL',              t:'text'},
+  {k:'technology',    l:'Technology / CMS',         t:'text'},
+  {k:'repositoryUrl', l:'Repository URL',           t:'text'},
+  {k:'hostingProvider',l:'Hosting Provider',        t:'text'},
+  {k:'domainName',    l:'Domain Name',              t:'text'},
+  {k:'domainExpiry',  l:'Domain Expiry',            t:'date'},
+  {k:'hostingExpiry', l:'Hosting Expiry',           t:'date'},
+  {k:'sslExpiry',     l:'SSL Expiry',               t:'date'},
+  {k:'passwordRef',   l:'Password Ref (Bitwarden)', t:'text'},
+  {k:'lastDbBackup',  l:'Last DB Backup',           t:'date'},
+  {k:'lastWebBackup', l:'Last Website Backup',      t:'date'},
+  {k:'description',   l:'Description',              t:'area'}
+];
+
+// ---------- helpers ----------
+function $(id){return document.getElementById(id);}
+function show(id){$(id).classList.remove('hidden');}
+function hide(id){$(id).classList.add('hidden');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function getToken(){try{return localStorage.getItem('pv_token');}catch(e){return null;}}
+function saveToken(t){try{localStorage.setItem('pv_token',t);}catch(e){}}
+function clearToken(){try{localStorage.removeItem('pv_token');}catch(e){}}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(function(){t.classList.add('hidden');},3500);}
+function call(fn){
+  var args=Array.prototype.slice.call(arguments,1);
+  return new Promise(function(res,rej){
+    var r=google.script.run.withSuccessHandler(res).withFailureHandler(rej);
+    r[fn].apply(r,args);
+  });
+}
+function hclass(h){h=String(h||'');if(h.indexOf('🔴')>-1)return'r';if(h.indexOf('🟡')>-1)return'y';if(h.indexOf('🟢')>-1)return'g';return'w';}
+
+// ---------- init ----------
+window.addEventListener('load', function(){ init(); });
+function init(){
+  TOKEN = getToken();
+  if(TOKEN){
+    call('webCheckSession', TOKEN).then(function(r){
+      if(r && r.ok){ ME=r.user; enterApp(); } else { clearToken(); showAuth(); }
+    }).catch(showAuth);
+  } else { showAuth(); }
+}
+function showAuth(){
+  hide('screen-loading'); hide('screen-app'); hide('auth-reset');
+  call('webStatus').then(function(s){
+    if(s && s.hasUsers){ show('auth-login'); hide('auth-first'); setTimeout(function(){$('login-user').focus();},100); }
+    else { hide('auth-login'); show('auth-first'); }
+    show('screen-auth');
+  }).catch(function(){ show('auth-login'); show('screen-auth'); });
+}
+
+// ---------- auth actions ----------
+function doLogin(){
+  $('login-err').textContent='';
+  var u=$('login-user').value.trim(), p=$('login-pass').value;
+  if(!u||!p){$('login-err').textContent='Enter username and password.';return;}
+  call('webLogin',u,p).then(function(r){
+    if(r.ok){ TOKEN=r.token; ME=r.user; saveToken(r.token); hide('screen-auth'); enterApp(); }
+    else $('login-err').textContent=r.error;
+  }).catch(function(e){$('login-err').textContent='Error: '+e.message;});
+}
+function doFirst(){
+  $('first-err').textContent='';
+  var n=$('first-name').value.trim(), u=$('first-user').value.trim(), p=$('first-pass').value, em=$('first-email').value.trim();
+  if(!u||!p){$('first-err').textContent='Enter username and password.';return;}
+  call('webCreateFirstAdmin',u,p,n,em).then(function(r){
+    if(r.ok){ TOKEN=r.token; ME=r.user; saveToken(r.token); hide('screen-auth'); enterApp(); }
+    else $('first-err').textContent=r.error;
+  }).catch(function(e){$('first-err').textContent='Error: '+e.message;});
+}
+function showResetForm(){ hide('auth-login'); hide('auth-first'); show('auth-reset'); $('reset-step1').classList.remove('hidden'); $('reset-step2').classList.add('hidden'); $('reset-err').textContent=''; setTimeout(function(){$('reset-user').focus();},100); }
+function showLoginForm(){ hide('auth-reset'); hide('auth-first'); show('auth-login'); }
+function doForgot(){
+  $('reset-err').textContent='';
+  var u=$('reset-user').value.trim();
+  if(!u){$('reset-err').textContent='Enter username.';return;}
+  toast('Sending code…');
+  call('webRequestReset',u).then(function(r){
+    if(r.ok){ $('reset-hint').textContent='Code sent to '+r.hint+' — check your email.'; $('reset-step1').classList.add('hidden'); $('reset-step2').classList.remove('hidden'); }
+    else $('reset-err').textContent=r.error;
+  }).catch(function(e){$('reset-err').textContent='Error: '+e.message;});
+}
+function doReset(){
+  $('reset-err').textContent='';
+  var u=$('reset-user').value.trim(), o=$('reset-otp').value.trim(), p=$('reset-pass').value;
+  if(!o||!p){$('reset-err').textContent='Enter the code and a new password.';return;}
+  call('webResetPassword',u,o,p).then(function(r){
+    if(r.ok){ toast('✅ Password reset. Please log in.'); showLoginForm(); $('login-user').value=u; setTimeout(function(){$('login-pass').focus();},100); }
+    else $('reset-err').textContent=r.error;
+  }).catch(function(e){$('reset-err').textContent='Error: '+e.message;});
+}
+function doLogout(){
+  var t=TOKEN; clearToken(); TOKEN=null; ME=null;
+  call('webLogout',t).catch(function(){});
+  hide('screen-app'); location.reload();
+}
+
+// ---------- app ----------
+function enterApp(){
+  hide('screen-loading'); hide('screen-auth');
+  $('who-name').textContent='👤 '+ME.name;
+  if(ME.role==='Admin') show('nav-users'); else hide('nav-users');
+  show('screen-app');
+  showTab('dash');
+  loadConfigAndForm();
+  loadProjects();
+}
+function showTab(tab){
+  ['dash','new','users','pass'].forEach(function(t){
+    $('tab-'+t).classList.toggle('hidden', t!==tab);
+    var nav=$('nav-'+t); if(nav) nav.classList.toggle('active', t===tab);
+  });
+  if(tab==='users') loadUsers();
+  if(tab==='pass') loadMe();
+}
+
+// ---------- config + new project form ----------
+function loadConfigAndForm(){
+  call('webGetConfig',TOKEN).then(function(r){
+    if(r.ok){ CONFIG=r; buildForm(); }
+  });
+}
+function buildForm(){
+  var html='';
+  FIELDS.forEach(function(f){
+    var full=(f.t==='area'||f.k==='projectName');
+    html+='<div class="'+ (full?'full':'') +'"><label>'+esc(f.l)+'</label>';
+    if(f.t==='sel'){
+      var opts=(CONFIG&&CONFIG[f.o])||[];
+      html+='<select id="f_'+f.k+'"><option value=""></option>';
+      opts.forEach(function(o){html+='<option>'+esc(o)+'</option>';});
+      html+='</select>';
+    } else if(f.t==='date'){ html+='<input id="f_'+f.k+'" type="date">'; }
+    else if(f.t==='area'){ html+='<textarea id="f_'+f.k+'" rows="2"></textarea>'; }
+    else { var ph=f.k==='passwordRef'?' placeholder="Bitwarden: PRJ-… - Name"':''; html+='<input id="f_'+f.k+'"'+ph+'>'; }
+    html+='</div>';
+  });
+  $('new-form').innerHTML=html;
+}
+function doCreate(){
+  $('new-err').textContent='';
+  var data={};
+  FIELDS.forEach(function(f){ var el=$('f_'+f.k); if(el) data[f.k]=el.value; });
+  if(!data.projectName.trim()){$('new-err').textContent='Project Name is required.';return;}
+  toast('Creating… (folders + sheet row)');
+  call('webCreateProject',TOKEN,data).then(function(r){
+    if(r.ok){
+      toast('✅ '+r.id+' created! Folders + Restore Guide ready.');
+      FIELDS.forEach(function(f){var el=$('f_'+f.k);if(el)el.value='';});
+      loadProjects(); showTab('dash');
+    } else { $('new-err').textContent=r.error; }
+  }).catch(function(e){$('new-err').textContent='Error: '+e.message;});
+}
+
+// ---------- dashboard ----------
+function loadProjects(){
+  $('projects').innerHTML='<div class="empty">Loading…</div>';
+  call('webGetProjects',TOKEN).then(function(r){
+    if(r.ok){ PROJECTS=r.projects; renderProjects(); }
+    else { $('projects').innerHTML='<div class="empty">'+esc(r.error)+'</div>'; }
+  }).catch(function(e){$('projects').innerHTML='<div class="empty">Error: '+esc(e.message)+'</div>';});
+}
+function renderProjects(){
+  var q=($('search').value||'').toLowerCase();
+  var list=PROJECTS.filter(function(p){
+    return !q || (String(p.id)+' '+p.name+' '+p.client+' '+p.category).toLowerCase().indexOf(q)>-1;
+  });
+  if(!list.length){ $('projects').innerHTML='<div class="empty">No projects found. Add one with ➕ New Project.</div>'; return; }
+  var html='';
+  list.forEach(function(p){
+    var c=hclass(p.health);
+    html+='<div class="pcard '+c+'">'
+      +'<div class="pid">'+esc(p.id)+'</div>'
+      +'<div class="pname">'+esc(p.name)+'</div>'
+      +(p.client?'<div class="meta">🏢 '+esc(p.client)+'</div>':'')
+      +(p.category?'<div class="meta">🏷️ '+esc(p.category)+(p.status?' · '+esc(p.status):'')+'</div>':'')
+      +(p.domainExpiry?'<div class="meta">🌐 Domain: '+esc(p.domainExpiry)+'</div>':'')
+      +'<div><span class="badge '+c+'">'+esc(p.health||'—')+'</span></div>'
+      +(p.healthNotes&&p.healthNotes!=='All good'?'<div class="meta" style="margin-top:6px">⚠️ '+esc(p.healthNotes)+'</div>':'')
+      +(p.folder?'<a href="'+esc(p.folder)+'" target="_blank">📁 Open folder →</a>':'')
+      +'</div>';
+  });
+  $('projects').innerHTML=html;
+}
+
+// ---------- users (admin) ----------
+function loadUsers(){
+  if(ME.role!=='Admin')return;
+  call('webListUsers',TOKEN).then(function(r){
+    if(!r.ok){$('users-err').textContent=r.error;return;}
+    var h='<tr><th>Username</th><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th></th></tr>';
+    r.users.forEach(function(u){
+      var act=String(u.active).toLowerCase()==='yes';
+      var self=u.username.toLowerCase()===ME.username.toLowerCase();
+      h+='<tr><td>'+esc(u.username)+'</td><td>'+esc(u.name)+'</td><td>'+esc(u.email||'')+'</td><td>'+esc(u.role)+'</td>'
+        +'<td>'+(act?'✅':'🚫')+'</td>'
+        +'<td>'+(self?'<span class="meta">(you)</span>'
+          :'<button class="btn ghost sm" onclick="toggleUser(\''+esc(u.username)+'\','+(!act)+')">'+(act?'Disable':'Enable')+'</button> '
+           +'<button class="btn ghost sm" onclick="adminReset(\''+esc(u.username)+'\')">Reset pwd</button>')+'</td></tr>';
+    });
+    $('users-table').innerHTML=h;
+  });
+}
+function doAddUser(){
+  $('users-err').textContent='';
+  var n=$('nu-name').value.trim(), u=$('nu-user').value.trim(), em=$('nu-email').value.trim(), p=$('nu-pass').value, role=$('nu-role').value;
+  if(!u||!p){$('users-err').textContent='Enter username and password.';return;}
+  call('webAddUser',TOKEN,u,p,n,role,em).then(function(r){
+    if(r.ok){ toast('✅ User "'+u+'" added.'); $('nu-name').value='';$('nu-user').value='';$('nu-email').value='';$('nu-pass').value=''; loadUsers(); }
+    else $('users-err').textContent=r.error;
+  }).catch(function(e){$('users-err').textContent='Error: '+e.message;});
+}
+function toggleUser(username,active){
+  call('webSetUserActive',TOKEN,username,active).then(function(r){
+    if(r.ok) loadUsers(); else toast(r.error);
+  });
+}
+function adminReset(username){
+  var p=prompt('New password for "'+username+'" (at least 6 characters):');
+  if(!p) return;
+  call('webAdminResetPassword',TOKEN,username,p).then(function(r){ toast(r.ok?'✅ Password reset.':r.error); });
+}
+
+// ---------- my account ----------
+function loadMe(){
+  call('webGetMe',TOKEN).then(function(r){ if(r.ok) $('my-email').value=r.me.email||''; });
+}
+function doSaveEmail(){
+  $('email-msg').textContent=''; $('email-msg').className='err';
+  var em=$('my-email').value.trim();
+  call('webSetMyEmail',TOKEN,em).then(function(r){
+    if(r.ok){ $('email-msg').className='ok'; $('email-msg').textContent='✅ Email saved.'; }
+    else $('email-msg').textContent=r.error;
+  }).catch(function(e){$('email-msg').textContent='Error: '+e.message;});
+}
+function doChangePass(){
+  $('pass-msg').textContent=''; $('pass-msg').className='err';
+  var o=$('cp-old').value, n=$('cp-new').value;
+  if(!o||!n){$('pass-msg').textContent='Fill in both fields.';return;}
+  call('webChangeMyPassword',TOKEN,o,n).then(function(r){
+    if(r.ok){ $('pass-msg').className='ok'; $('pass-msg').textContent='✅ Password changed.'; $('cp-old').value='';$('cp-new').value=''; }
+    else $('pass-msg').textContent=r.error;
+  }).catch(function(e){$('pass-msg').textContent='Error: '+e.message;});
+}
+</script>
+</body>
+</html>

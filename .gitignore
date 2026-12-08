@@ -1,0 +1,46 @@
+# ============================================================
+#  Project Vault / Command Center — .gitignore
+#  Goal: commit CODE + DOCS only. Never commit private data.
+# ============================================================
+
+# --- Google account cache / synced content (PRIVATE — never commit) ---
+106812724903061906421/
+**/content_cache/
+
+# --- Local tool / editor settings ---
+.claude/
+.vscode/
+.idea/
+*.code-workspace
+
+# --- Secrets / credentials (safety net — should never exist here anyway) ---
+.env
+.env.*
+*.env
+secrets.json
+credentials.json
+service-account*.json
+*.key
+*.pem
+.clasprc.json          # clasp (Apps Script CLI) login token — keep .clasp.json, drop this
+
+# --- Personal quick-access note (holds your real /exec link — keep it private) ---
+OPEN-APP.md
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# --- Node / React (for a future demo app on Vercel) ---
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

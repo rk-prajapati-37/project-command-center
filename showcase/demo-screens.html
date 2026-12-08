@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Command Center — Demo Screens</title>
+<style>
+  :root{
+    --brand:#1f3864; --brand2:#2e5597; --bg:#f4f6fb; --card:#ffffff;
+    --text:#1a2233; --muted:#667; --line:#e3e8f0;
+    --green:#1e7e34; --greenbg:#d9ead3; --yellow:#8a6d00; --yellowbg:#fff2cc;
+    --red:#b02a37; --redbg:#f4cccc; --grey:#777; --greybg:#eee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#e9edf5;color:var(--text);padding:26px 16px 60px}
+  .note{max-width:1000px;margin:0 auto 24px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;color:var(--muted)}
+  .note b{color:var(--text)}
+  .shot-label{max-width:1000px;margin:34px auto 10px;font-weight:700;color:var(--brand);font-size:16px}
+  .shot-label span{font-weight:400;color:var(--muted);font-size:13px}
+  .frame{max-width:1000px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.14);border:1px solid #dfe5ef}
+
+  input,select,textarea{font-family:inherit;font-size:15px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .btn{background:var(--brand);color:#fff;border:none;padding:11px 18px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+
+  /* Auth */
+  .authwrap{background:var(--bg);padding:44px 16px}
+  .auth-card{background:var(--card);border-radius:16px;box-shadow:0 10px 40px rgba(31,56,100,.15);width:100%;max-width:380px;padding:28px;margin:0 auto}
+  .logo{font-size:22px;font-weight:700;color:var(--brand);text-align:center;margin-bottom:6px}
+  .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+  .auth-card h2{font-size:17px;margin:0 0 6px}
+  .auth-card .btn{width:100%;margin-top:16px}
+
+  /* App */
+  header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header .brand{font-weight:700;font-size:17px;margin-right:auto}
+  header nav{display:flex;gap:6px;flex-wrap:wrap}
+  header nav button{background:rgba(255,255,255,.12);color:#fff;border:none;padding:8px 14px;border-radius:7px;font-size:14px}
+  header nav button.active{background:#fff;color:var(--brand);font-weight:600}
+  header .who{display:flex;align-items:center;gap:8px;font-size:13px}
+  header .who button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:5px 10px;border-radius:6px;font-size:12px}
+  main{background:var(--bg);padding:16px}
+
+  .toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .toolbar input{max-width:360px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .pcard{background:var(--card);border-radius:12px;padding:14px;border-left:5px solid var(--grey);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .pcard.g{border-left-color:var(--green)} .pcard.y{border-left-color:#e0a800} .pcard.r{border-left-color:var(--red)} .pcard.w{border-left-color:var(--grey)}
+  .pcard .pid{font-size:12px;color:var(--muted);font-weight:600}
+  .pcard .pname{font-size:16px;font-weight:700;margin:2px 0 6px}
+  .pcard .meta{font-size:13px;color:var(--muted);margin:2px 0}
+  .badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;font-weight:600;margin-top:8px}
+  .badge.g{background:var(--greenbg);color:var(--green)} .badge.y{background:var(--yellowbg);color:var(--yellow)}
+  .badge.r{background:var(--redbg);color:var(--red)} .badge.w{background:var(--greybg);color:var(--grey)}
+  .pcard a{color:var(--brand2);font-size:13px;text-decoration:none;display:inline-block;margin-top:8px}
+
+  .panel{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.05);max-width:720px}
+  .panel h2{margin:0 0 4px;font-size:18px}
+  .panel .hint{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+  .form-grid .full{grid-column:1 / -1}
+  .warnbox{background:var(--yellowbg);color:var(--yellow);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0}
+
+  /* Email mock */
+  .email{max-width:620px;margin:0 auto;background:#fff;padding:0}
+  .email .ehead{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}
+  .email .esub{font-size:16px;font-weight:700}
+  .email .emeta{font-size:13px;color:var(--muted);margin-top:4px}
+  .email .ebody{padding:20px;font-size:14px;line-height:1.7;white-space:pre-line}
+</style>
+</head>
+<body>
+
+  <div class="note">
+    <b>📸 How to use:</b> Open this file in Chrome. For each section, screenshot <b>only the white framed box</b>
+    (use Win+Shift+S → drag over the frame). All data here is <b>dummy/demo</b> — safe to post publicly.
+  </div>
+
+  <!-- 1. LOGIN -->
+  <div class="shot-label">📸 Screenshot 1 — Login <span>(capture the frame below)</span></div>
+  <div class="frame">
+    <div class="authwrap">
+      <div class="auth-card">
+        <div class="logo">🔐 Project Command Center</div>
+        <div class="sub">All your projects — one secure place</div>
+        <h2>Login</h2>
+        <label>Username</label>
+        <input value="rkprajapati" readonly>
+        <label>Password</label>
+        <input type="password" value="demopass123" readonly>
+        <button class="btn">Login</button>
+        <div style="text-align:center;margin-top:12px"><a href="#" style="color:var(--brand2);font-size:13px;text-decoration:none">Forgot password?</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD -->
+  <div class="shot-label">📸 Screenshot 2 — Dashboard</div>
+  <div class="frame">
+    <header>
+      <div class="brand">🔐 Project Command Center</div>
+      <nav>
+        <button class="active">📊 Dashboard</button>
+        <button>➕ New Project</button>
+        <button>👥 Users</button>
+        <button>🔑 My Account</button>
+      </nav>
+      <div class="who"><span>👤 R.K. Prajapati</span><button>Logout</button></div>
+    </header>
+    <main>
+      <div class="toolbar">
+        <input value="" placeholder="🔍 Search project / client / ID…" readonly>
+        <button class="btn">➕ New Project</button>
+      </div>
+      <div class="grid">
+        <div class="pcard g">
+          <div class="pid">PRJ-2026-001</div>
+          <div class="pname">Riverside Cafe Website</div>
+          <div class="meta">🏢 Riverside Cafe</div>
+          <div class="meta">🏷️ Client · Active</div>
+          <div class="meta">🌐 Domain: 2026-12-15</div>
+          <div><span class="badge g">🟢 Safe</span></div>
+          <a href="#">📁 Open folder →</a>
+        </div>
+        <div class="pcard y">
+          <div class="pid">PRJ-2026-002</div>
+          <div class="pname">Personal Portfolio</div>
+          <div class="meta">🏷️ Personal · Active</div>
+          <div class="meta">🌐 Domain: 2026-11-10</div>
+          <div><span class="badge y">🟡 Attention</span></div>
+          <div class="meta" style="margin-top:6px">⚠️ SSL in 12d</div>
+          <a href="#">📁 Open folder →</a>
+        </div>
+        <div class="pcard r">
+          <div class="pid">PRJ-2026-003</div>
+          <div class="pname">Gadget Store</div>
+          <div class="meta">🏢 TechMart</div>
+          <div class="meta">🏷️ Freelance · Active</div>
+          <div><span class="badge r">🔴 Critical</span></div>
+          <div class="meta" style="margin-top:6px">⚠️ Domain EXPIRED; No backup recorded</div>
+          <a href="#">📁 Open folder →</a>
+        </div>
+        <div class="pcard g">
+          <div class="pid">PRJ-2026-004</div>
+          <div class="pname">Company Intranet</div>
+          <div class="meta">🏢 Acme Corp</div>
+          <div class="meta">🏷️ Office · Maintenance</div>
+          <div><span class="badge g">🟢 Safe</span></div>
+          <a href="#">📁 Open folder →</a>
+        </div>
+        <div class="pcard w">
+          <div class="pid">PRJ-2025-012</div>
+          <div class="pname">Old Blog</div>
+          <div class="meta">🏷️ Personal · Archived</div>
+          <div><span class="badge w">⚪ Archived</span></div>
+          <a href="#">📁 Open folder →</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 3. NEW PROJECT -->
+  <div class="shot-label">📸 Screenshot 3 — New Project form</div>
+  <div class="frame">
+    <header>
+      <div class="brand">🔐 Project Command Center</div>
+      <nav>
+        <button>📊 Dashboard</button>
+        <button class="active">➕ New Project</button>
+        <button>👥 Users</button>
+        <button>🔑 My Account</button>
+      </nav>
+      <div class="who"><span>👤 R.K. Prajapati</span><button>Logout</button></div>
+    </header>
+    <main>
+      <div class="panel">
+        <h2>➕ New Project</h2>
+        <div class="hint">Only <b>Project Name</b> is required. Fill in whatever you know — you can edit the rest later.</div>
+        <div class="warnbox">🔒 Do NOT put the real password in "Password Ref" — only a Bitwarden reference, e.g. <b>Bitwarden: PRJ-2026-001 - Riverside</b></div>
+        <div class="form-grid">
+          <div class="full"><label>Project Name *</label><input value="Riverside Cafe Website" readonly></div>
+          <div><label>Category</label><input value="Client" readonly></div>
+          <div><label>Ownership</label><input value="Client Owned" readonly></div>
+          <div><label>Status</label><input value="Active" readonly></div>
+          <div><label>Client / Company</label><input value="Riverside Cafe" readonly></div>
+          <div><label>Website URL</label><input value="https://riversidecafe.example.com" readonly></div>
+          <div><label>Technology / CMS</label><input value="WordPress" readonly></div>
+          <div><label>Hosting Provider</label><input value="Hostinger" readonly></div>
+          <div><label>Domain Name</label><input value="riversidecafe.example.com" readonly></div>
+          <div><label>Domain Expiry</label><input value="2026-12-15" readonly></div>
+          <div><label>SSL Expiry</label><input value="2026-12-15" readonly></div>
+          <div><label>Password Ref (Bitwarden)</label><input value="Bitwarden: PRJ-2026-001 - Riverside" readonly></div>
+        </div>
+        <button class="btn" style="margin-top:16px">✅ Create Project</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 4. REMINDER EMAIL -->
+  <div class="shot-label">📸 Screenshot 4 — Reminder email <span>(optional)</span></div>
+  <div class="frame">
+    <div class="email">
+      <div class="ehead">
+        <div class="esub">⏰ SSL expiring in 7 day(s) — Riverside Cafe Website</div>
+        <div class="emeta">from Project Command Center &nbsp;•&nbsp; to you</div>
+      </div>
+      <div class="ebody">Project: Riverside Cafe Website
+SSL date: 2026-12-15
+Days left: 7
+
+Folder: https://drive.google.com/… (project folder)
+
+— Project Command Center</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:34px">
+    💡 For the <b>14-folder structure</b> screenshot, just open one demo project's folder in your real Google Drive
+    (folder names like <b>PRJ-2026-001 - Demo</b> → 00_Project_Information … 13_Other_Files are generic and safe to show).
+  </div>
+
+</body>
+</html>
