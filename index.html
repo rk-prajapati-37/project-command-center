@@ -7,7 +7,7 @@
   <!-- 🔒 PRIVATE: search engines ko is page ko index NA karne do -->
   <meta name="robots" content="noindex, nofollow">
 
-  <meta name="theme-color" content="#1f3864">
+  <meta name="theme-color" content="#f9fafb">
   <title>Project Command Center</title>
 
   <style>
@@ -19,65 +19,71 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: linear-gradient(160deg, #1f3864 0%, #152844 100%);
-      color: #fff;
+      color: #0f1724;
+      background-color: #f9fafb;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(220, 38, 38, 0.13), transparent 55%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.11), transparent 55%),
+        radial-gradient(circle at 85% 88%, rgba(99, 102, 241, 0.09), transparent 55%),
+        radial-gradient(rgba(120, 120, 140, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
     }
     .card {
       width: 100%;
       max-width: 360px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #ffffff;
+      border: 1px solid #ececf0;
       border-radius: 20px;
       padding: 32px 28px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 34px rgba(15, 23, 36, 0.10);
     }
 
-    /* ---- R.K Prajapati logo + name lockup (portfolio style) ---- */
+    /* ---- R.K Prajapati logo + name lockup (portfolio colors) ---- */
     .lockup { display: flex; align-items: center; justify-content: center; gap: 13px; }
     .badge { position: relative; width: 78px; height: 78px; flex: 0 0 auto; }
     .badge .ring { position: absolute; inset: 0; animation: spin 20s linear infinite; }
     .badge .ring span {
       position: absolute; left: 50%; top: 50%; transform-origin: 0 0;
-      font-size: 8px; font-weight: 700; color: #dbe4f3; white-space: nowrap;
+      font-size: 8px; font-weight: 700; color: #0f1724; white-space: nowrap;
     }
-    .badge .ring span.hot { color: #ff5a5a; }
+    .badge .ring span.hot { color: #cc0000; }
     .badge .core {
       position: absolute; inset: 18px;
-      border: 2px solid #ff5a5a; border-radius: 50%;
+      border: 2px solid #cc0000; border-radius: 50%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(255, 90, 90, 0.08);
+      background: rgba(204, 0, 0, 0.05);
     }
-    .badge .core .rk  { font-size: 13px; font-weight: 800; color: #fff; line-height: 1; }
-    .badge .core .bar { width: 18px; height: 1.5px; background: #ff5a5a; margin: 2px 0; border-radius: 2px; }
-    .badge .core .pr  { font-size: 7px; font-weight: 700; color: #ff8a8a; letter-spacing: .3px; }
+    .badge .core .rk  { font-size: 13px; font-weight: 800; color: #0f1724; line-height: 1; }
+    .badge .core .bar { width: 18px; height: 1.5px; background: #cc0000; margin: 2px 0; border-radius: 2px; }
+    .badge .core .pr  { font-size: 7px; font-weight: 700; color: #cc0000; letter-spacing: .3px; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .lockup .nm { text-align: left; }
-    .lockup .nm b { display: block; color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .3px; line-height: 1.15; }
-    .lockup .nm b i { color: #ff5a5a; font-style: normal; }
-    .lockup .nm small { display: block; color: #9fb0ce; font-size: 10.5px; margin-top: 3px; letter-spacing: .4px; }
+    .lockup .nm b { display: block; color: #0f1724; font-size: 17px; font-weight: 800; letter-spacing: .3px; line-height: 1.15; }
+    .lockup .nm b i { color: #cc0000; font-style: normal; }
+    .lockup .nm small { display: block; color: #6b7280; font-size: 10.5px; margin-top: 3px; letter-spacing: .4px; }
 
-    .rule { height: 1px; background: rgba(255, 255, 255, 0.10); margin: 20px 0 22px; }
+    .rule { height: 1px; background: #ececf0; margin: 20px 0 18px; }
 
-    h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.2px; }
-    p.tag { margin-top: 8px; font-size: 14px; color: #c7d2e8; line-height: 1.5; }
+    h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.2px; color: #0f1724; }
+    p.tag { margin-top: 8px; font-size: 14px; color: #6b7280; line-height: 1.5; }
     a.btn {
       display: block;
       margin-top: 24px;
       padding: 16px 20px;
-      background: #ffffff;
-      color: #1f3864;
+      background: #cc0000;
+      color: #ffffff;
       font-size: 17px;
       font-weight: 700;
       text-decoration: none;
       border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      transition: transform 0.08s ease;
+      box-shadow: 0 8px 22px rgba(204, 0, 0, 0.28);
+      transition: transform 0.08s ease, background 0.15s ease;
     }
+    a.btn:hover { background: #b00000; }
     a.btn:active { transform: scale(0.97); }
-    .hint { margin-top: 16px; font-size: 12px; color: #9fb0ce; line-height: 1.5; }
+    .hint { margin-top: 16px; font-size: 12px; color: #6b7280; line-height: 1.5; }
   </style>
 </head>
 <body>
