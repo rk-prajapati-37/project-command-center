@@ -43,28 +43,41 @@
     .lockup { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .badge { position: relative; width: 90px; height: 90px; flex: 0 0 auto; }
 
-    .badge .ring { position: absolute; inset: 0; animation: spin 12s linear infinite; }
+    /* spinning text ring */
+    .badge .ring { position: absolute; inset: 0; animation: spin 12s linear infinite; z-index: 20; }
     .badge .ring span {
       position: absolute; left: 50%; top: 50%; transform-origin: 0 0;
       font-size: 12px; font-weight: 600; color: #0f1724; white-space: nowrap;
     }
     .badge .ring span.hot { color: #ef4444; }
 
-    .badge .center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    /* center stack: conic collar + white disc */
+    .badge .center { position: absolute; inset: 0; z-index: 10; }
+    .badge .collar, .badge .disc {
+      position: absolute; top: 50%; left: 50%; border-radius: 50%;
+    }
+    .badge .collar {
+      width: 58px; height: 58px;
+      background: conic-gradient(#ef4444 50%, #0f1724 50%);
+      transform: translate(-50%, -50%);
+      animation: spinc 12s linear infinite;
+    }
     .badge .disc {
-      width: 46px; height: 46px; border-radius: 50%; background: #ffffff;
+      width: 46px; height: 46px; background: #ffffff;
+      transform: translate(-50%, -50%);
       box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.07);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .badge .disc .rk { font-size: 9.6px; font-weight: 700; color: #ef4444; line-height: 1; }
     .badge .disc hr  { width: 20px; margin: 2px 0; border: 0; border-top: 1px solid #c7ccd3; }
     .badge .disc .pr { font-size: 8.8px; font-weight: 400; color: #0f1724; line-height: 1; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes spinc { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 
+    /* name beside logo — single color, semibold (portfolio) */
     .lockup .nm { text-align: left; }
-    .lockup .nm b { display: block; color: #0f1724; font-size: 17px; font-weight: 800; letter-spacing: .3px; line-height: 1.15; }
-    .lockup .nm b i { color: #ef4444; font-style: normal; }
-    .lockup .nm small { display: block; color: #6b7280; font-size: 10.5px; margin-top: 3px; letter-spacing: .4px; }
+    .lockup .nm b { display: block; color: #0f1724; font-size: 16px; font-weight: 600; letter-spacing: .2px; line-height: 1.15; }
+    .lockup .nm small { display: block; color: #6b7280; font-size: 11px; margin-top: 3px; letter-spacing: .3px; }
 
     .rule { height: 1px; background: #ececf0; margin: 18px 0 16px; }
 
@@ -99,7 +112,7 @@
           <span style="transform:rotate(13.85deg) translateY(-45px)">e</span>
           <span style="transform:rotate(27.69deg) translateY(-45px)">b</span>
           <span style="transform:rotate(41.54deg) translateY(-45px)">&nbsp;</span>
-          <span style="transform:rotate(55.38deg) translateY(-45px)">D</span>
+          <span class="hot" style="transform:rotate(55.38deg) translateY(-45px)">D</span>
           <span style="transform:rotate(69.23deg) translateY(-45px)">e</span>
           <span style="transform:rotate(83.08deg) translateY(-45px)">s</span>
           <span style="transform:rotate(96.92deg) translateY(-45px)">i</span>
@@ -110,7 +123,7 @@
           <span style="transform:rotate(166.15deg) translateY(-45px)">&nbsp;</span>
           <span style="transform:rotate(180deg) translateY(-45px)">&amp;</span>
           <span style="transform:rotate(193.85deg) translateY(-45px)">&nbsp;</span>
-          <span style="transform:rotate(207.69deg) translateY(-45px)">D</span>
+          <span class="hot" style="transform:rotate(207.69deg) translateY(-45px)">D</span>
           <span style="transform:rotate(221.54deg) translateY(-45px)">e</span>
           <span style="transform:rotate(235.38deg) translateY(-45px)">v</span>
           <span style="transform:rotate(249.23deg) translateY(-45px)">e</span>
@@ -123,6 +136,7 @@
           <span style="transform:rotate(346.15deg) translateY(-45px)">•</span>
         </div>
         <div class="center">
+          <div class="collar"></div>
           <div class="disc">
             <span class="rk">R.K</span>
             <hr>
@@ -131,7 +145,7 @@
         </div>
       </div>
       <div class="nm">
-        <b><i>R.K</i> Prajapati</b>
+        <b>R.K Prajapati</b>
         <small>Web Designer &amp; Developer</small>
       </div>
     </div>
